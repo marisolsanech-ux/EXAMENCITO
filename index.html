@@ -1,0 +1,229 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selección de personaje — Plantilla</title>
+  <!-- Fuente estilo retro gamer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1:#0d1117;
+      --bg-2:#0b0f14;
+      --text:#e6ebf0;
+      --muted:#8da1b5;
+      --accent:#56ccf2;
+      --card:#121826;
+      --shadow: 0 12px 30px rgba(0,0,0,.44), inset 0 0 0 1px rgba(255,255,255,.03);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, #1d2738 0%, transparent 60%),
+                  radial-gradient(900px 500px at 90% 20%, #1a2030 0%, transparent 60%),
+                  linear-gradient(180deg, #0a0f16 0%, #090d13 40%, #05080d 100%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background-image: radial-gradient(2px 2px at 15% 35%, rgba(255,255,255,.25) 30%, transparent 31%),
+                        radial-gradient(1px 1px at 66% 12%, rgba(255,255,255,.18) 30%, transparent 31%),
+                        radial-gradient(1px 1px at 80% 78%, rgba(255,255,255,.14) 30%, transparent 31%),
+                        radial-gradient(2px 2px at 30% 82%, rgba(255,255,255,.22) 30%, transparent 31);
+      filter: blur(.2px);
+    }
+
+    .wrap{
+      max-width:1200px; margin:32px auto; padding:0 20px;
+      display:grid; grid-template-columns: 1.2fr .9fr; gap:28px;
+    }
+
+    header{grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .title{
+      font-family: "Press Start 2P", system-ui;
+      font-size:18px; letter-spacing:.5px; color:#d6f1ff;
+      text-shadow:0 0 10px rgba(86,204,242,.25), 0 0 2px rgba(255,255,255,.4);
+    }
+    .badge{font-size:12px; color:var(--muted)}
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:16px; box-shadow:var(--shadow);
+    }
+
+    .grid{
+      display:grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap:16px; padding:18px;
+    }
+
+    .char-card{
+      position:relative; background:var(--card); border-radius:14px; overflow:hidden; isolation:isolate;
+      box-shadow: 0 8px 18px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.04);
+      cursor:pointer; transform: translateZ(0);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+    .char-card:hover{ transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.06); filter: saturate(1.15); }
+
+    .char-card::after{
+      content:""; position:absolute; inset:-2px; border-radius:16px;
+      background: conic-gradient(from 180deg, transparent 0 40%, color-mix(in oklab, var(--accent) 85%, #fff 15%) 50%, transparent 60%);
+      opacity:0; transition:opacity .25s ease; z-index:0; filter: blur(6px); pointer-events:none;
+    }
+    .char-card:hover::after{opacity:.7}
+
+    .char-thumb{width:100%; aspect-ratio:1/1; display:block; object-fit:cover;}
+    .char-name{
+      position:absolute; left:10px; bottom:10px; right:10px; padding:8px 10px; border-radius:10px;
+      background: linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.6));
+      font-weight:700; font-size:14px; letter-spacing:.3px;
+    }
+
+    .char-card[aria-selected="true"]{
+      outline:2px solid var(--accent); box-shadow:0 0 0 6px color-mix(in oklab, var(--accent) 22%, #000 78%), inset 0 0 0 1px rgba(255,255,255,.05);
+    }
+
+    .detail{
+      display:grid; grid-template-rows:auto auto 1fr auto; gap:16px; padding:18px; position:relative;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:999px; font-weight:700;
+      background:#0f1522; color:var(--accent);
+      border:1px solid color-mix(in oklab, var(--accent) 30%, #000 70%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 10px 20px rgba(0,0,0,.35);
+    }
+    .name{font-size:22px; font-weight:800}
+
+    /* 🔥 Cuadro de imagen ampliado */
+    .portrait{
+      width:250%;
+      height:1000px;
+      aspect-ratio:auto;
+      border-radius:14px;
+      background:#0b1220;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.06);
+      box-shadow:var(--shadow);
+    }
+    .portrait img{
+      width:auto;
+      height:100%;
+      object-fit:contain;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.6));
+    }
+
+    .lore{font-size:14px; color:var(--muted); line-height:1.6}
+    .skills{display:flex; flex-wrap:wrap; gap:10px}
+    .skill{
+      background:#0e1626; border:1px solid rgba(255,255,255,.06); color:#d7e9ff; padding:8px 12px; border-radius:999px;
+      font-size:12px; font-weight:700; box-shadow: inset 0 0 0 1px rgba(255,255,255,.02); letter-spacing:.2px;
+    }
+
+    footer{grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px; color:var(--muted); font-size:12px}
+
+    @media (max-width: 980px){ .wrap{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">SELECCIÓN DE PERSONAJE</div>
+      <div class="badge">Tips activados: Hover + Estilo seleccionado + Fondo temático + 7 personajes</div>
+    </header>
+
+    <section class="panel" aria-label="Grid de personajes">
+      <div id="grid" class="grid" role="listbox" aria-label="Personajes"></div>
+    </section>
+
+    <aside class="panel detail" aria-live="polite" aria-atomic="true">
+      <div class="chip"><span style="width:10px; height:10px; border-radius:999px; background:var(--accent); box-shadow:0 0 18px var(--accent);"></span><span id="detail-role">SURVIVOR</span></div>
+      <div class="name" id="detail-name">—</div>
+      <div class="portrait"><img id="detail-img" alt="Imagen del personaje"/></div>
+      <div>
+        <p class="lore" id="detail-lore">Selecciona un personaje del panel izquierdo para ver su descripción, habilidades y estilo.</p>
+        <div id="detail-skills" class="skills" aria-label="Habilidades"></div>
+      </div>
+    </aside>
+
+    <footer>
+      <div>Usa clic o ⬅️➡️ para navegar. Enter selecciona.</div>
+      <div>Plantilla por <strong>GPT-5 Thinking</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const CHARACTERS = [
+      { id:'wraith-crawler', name:'Rastrero Umbrío', role:'Acechador', themeColor:'#56ccf2', thumb:'./p1.jpg', portrait:'./p1.jpg', lore:'Una silueta famélica que se arrastra entre grietas y respiraderos. Se alimenta del miedo que deja atrás.', skills:['Garra Elástica','Paso Silente','Horror Sutil'] },
+      { id:'fallen-angel', name:'Ángel Caído', role:'Soporte', themeColor:'#a29bfe', thumb:'./p7.jpg', portrait:'./p7.jpg', lore:'Antiguo guardián, ahora agotado. Su pena cura y hiere por igual.', skills:['Bendición Melancólica','Plumas de Escudo','Lamento Sagrado'] },
+      { id:'mask-creep', name:'Máscara del Foso', role:'Emboscador', themeColor:'#22d3ee', thumb:'./p2.jpg', portrait:'./p2.jpg', lore:'Desde lo profundo extiende dedos imposibles. Si te mira, ya te marcó.', skills:['Garras del Abismo','Tracción de Muro','Mirada Hueca'] },
+      { id:'moustache-skull', name:'Calavera Bigotona', role:'Trickster', themeColor:'#f59e0b', thumb:'./p6.jpg', portrait:'./p6.jpg', lore:'Un bromista de ultratumba. Su risa retumba en las catacumbas.', skills:['Risa Macabra','Diente Afilado','Burlas Fantasmales'] },
+      { id:'stag-priest', name:'Sacerdote Cérvido', role:'Místico', themeColor:'#34d399', thumb:'./p3.jpg', portrait:'./p3.jpg', lore:'Portador del cráneo del bosque. Su manto guarda secretos antiguos.', skills:['Tótem del Bosque','Cornamenta Arcana','Ritual de Raíces'] },
+      { id:'weeping-sun', name:'Sol Llorón', role:'Control', themeColor:'#c084fc', thumb:'./p4.jpg', portrait:'./p4.jpg', lore:'Una estrella con corazón humano. Sus rayos son lágrimas que queman.', skills:['Luz Lágrima','Eclipse Breve','Destello de Luto'] },
+      { id:'sand-worm', name:'Gusano Escoriado', role:'Tanque', themeColor:'#ef4444', thumb:'./p5.jpg', portrait:'./p5.jpg', lore:'Coloso subterráneo cubierto de costras. Difícil de detener, imposible de ignorar.', skills:['Mandíbula Serrar','Subsuelo','Icor Corrosivo'] },
+    ];
+
+    const grid = document.getElementById('grid');
+    function renderGrid(){
+      grid.innerHTML = '';
+      CHARACTERS.forEach(c => {
+        const card = document.createElement('button');
+        card.className = 'char-card';
+        card.setAttribute('role','option');
+        card.setAttribute('aria-selected','false');
+        card.dataset.id = c.id;
+        card.innerHTML = `<img class="char-thumb" src="${c.thumb}" alt="Miniatura de ${c.name}"><div class="char-name">${c.name}</div>`;
+        card.addEventListener('click',()=>selectCharacter(c.id));
+        grid.appendChild(card);
+      });
+    }
+
+    const detailName = document.getElementById('detail-name');
+    const detailImg = document.getElementById('detail-img');
+    const detailLore = document.getElementById('detail-lore');
+    const detailSkills = document.getElementById('detail-skills');
+    const detailRole = document.getElementById('detail-role');
+
+    function selectCharacter(id){
+      const c = CHARACTERS.find(x=>x.id===id) || CHARACTERS[0];
+      document.querySelectorAll('.char-card').forEach(el=>el.setAttribute('aria-selected','false'));
+      const selected=document.querySelector(`.char-card[data-id="${c.id}"]`);
+      if(selected) selected.setAttribute('aria-selected','true');
+      document.documentElement.style.setProperty('--accent', c.themeColor || '#56ccf2');
+      detailName.textContent=c.name;
+      detailRole.textContent=c.role||'HÉROE';
+      detailImg.src=c.portrait;
+      detailImg.alt=`Retrato de ${c.name}`;
+      detailLore.textContent=c.lore||'';
+      detailSkills.innerHTML='';
+      (c.skills||[]).forEach(skill=>{
+        const pill=document.createElement('span');
+        pill.className='skill';
+        pill.textContent=skill;
+        detailSkills.appendChild(pill);
+      });
+    }
+
+    let idx=0;
+    function move(delta){
+      idx=(idx+delta+CHARACTERS.length)%CHARACTERS.length;
+      selectCharacter(CHARACTERS[idx].id);
+      const btn=document.querySelector(`.char-card[data-id="${CHARACTERS[idx].id}"]`);
+      if(btn) btn.focus({preventScroll:false});
+    }
+    window.addEventListener('keydown',e=>{
+      if(['ArrowRight','KeyD'].includes(e.code)) move(+1);
+      if(['ArrowLeft','KeyA'].includes(e.code)) move(-1);
+    });
+
+    renderGrid();
+    selectCharacter(CHARACTERS[0].id);
+  </script>
+</body>
+</html>
